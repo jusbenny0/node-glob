@@ -25,5 +25,5 @@ test('trailing ** still matches a directory and its children', async () => {
 
 test('** still matches files', async () => {
   const matches = glob.globSync('**/d')
-  assert.ok(matches.includes(`a/b/c/d`.split('/').join(sep)))
+  assert(matches.includes(`a/b/c/d`.split('/').join(sep)))
 })
