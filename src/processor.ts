@@ -290,9 +290,12 @@ export class Processor {
         const rp = rest?.pattern()
         const rrest = rest?.rest()
         if (!rest || ((rp === '' || rp === '.') && !rrest)) {
-          // only HAS to be a dir if it ends in **/ or **/.
-          // but ending in ** will match files as well.
-          this.matches.add(t, absolute, rp === '' || rp === '.')
+          // The path that `**` starts from is a match only if it is a
+          // directory, the same as Bash. Files under that directory are
+          // matched as children. A trailing `**/` already required a
+          // directory; a trailing `**` did not, so a literal file path
+          // such as `f/**` matched the file while `f*/**` did not.
+          this.matches.add(t, absolute, true)
         } else {
           if (rp === '..') {
             // this would mean you're matching **/.. at the fs root,

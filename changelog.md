@@ -36,6 +36,9 @@
   `Pattern#markFollowGlobstar()` is removed.
 - Fix: an `ignore` pattern of `.` or `./` ignores the cwd. It
   threw a `TypeError`.
+- Fix: a pattern ending in `**` does not match the path before
+  the `**` when that path is a file. Bash with `globstar` does
+  not match `file/**`.
 - A custom `ignore` object that throws makes `glob()` reject, in
   place of an uncaught exception.
 - `GlobUtil` and `GlobStream` are removed. `GlobWalker` does all
